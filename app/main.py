@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="NetWatch API",
+    title="Infra Incidents API",
     description="Supervision de parc réseau et gestion d'incidents clients",
     version="0.1.0",
     lifespan=lifespan,
