@@ -1,6 +1,7 @@
 import os
 import secrets
 from contextlib import asynccontextmanager
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Security, status
 from fastapi.security import APIKeyHeader
@@ -76,7 +77,7 @@ def health():
     tags=["Équipements"],
     dependencies=[Depends(verifier_api_key)],
 )
-def creer_equipement(payload: EquipementCreate, db: Session = Depends(get_db)):
+def creer_equipement(payload: EquipementCreate, db: Annotated[Session, Depends(get_db)]):
     ip_str = str(payload.adresse_ip)
     existant = db.scalar(select(Equipement).where(Equipement.adresse_ip == ip_str))
     if existant:
@@ -102,7 +103,7 @@ def creer_equipement(payload: EquipementCreate, db: Session = Depends(get_db)):
     tags=["Équipements"],
     dependencies=[Depends(verifier_api_key)],
 )
-def lister_equipements(client: str | None = None, db: Session = Depends(get_db)):
+def lister_equipements( db: Annotated[Session, Depends(get_db)], client: str | None = None, ):
     stmt = select(Equipement)
     if client:
         stmt = stmt.where(Equipement.client == client)
@@ -116,7 +117,7 @@ def lister_equipements(client: str | None = None, db: Session = Depends(get_db))
     tags=["Incidents"],
     dependencies=[Depends(verifier_api_key)],
 )
-def ouvrir_incident(payload: IncidentCreate, db: Session = Depends(get_db)):
+def ouvrir_incident(payload: IncidentCreate, db: Annotated[Session, Depends(get_db)]):
     eq = db.get(Equipement, payload.equipement_id)
     if not eq:
         raise HTTPException(
@@ -138,7 +139,7 @@ def ouvrir_incident(payload: IncidentCreate, db: Session = Depends(get_db)):
     tags=["Incidents"],
     dependencies=[Depends(verifier_api_key)],
 )
-def lister_incidents(statut: StatutIncident | None = None, db: Session = Depends(get_db)):
+def lister_incidents( db: Annotated[Session, Depends(get_db)], statut: StatutIncident | None = None,):
     stmt = select(Incident)
     if statut:
         stmt = stmt.where(Incident.statut == statut)
@@ -152,7 +153,7 @@ def lister_incidents(statut: StatutIncident | None = None, db: Session = Depends
     dependencies=[Depends(verifier_api_key)],
 )
 def maj_statut_incident(
-    incident_id: int, payload: IncidentUpdate, db: Session = Depends(get_db)
+    incident_id: int, payload: IncidentUpdate, db: Annotated[Session, Depends(get_db)]
 ):
     incident = db.get(Incident, incident_id)
     if not incident:
