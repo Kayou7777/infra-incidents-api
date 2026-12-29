@@ -17,6 +17,7 @@ RUN rm -rf /usr/local/lib/python3.14/site-packages/pip* \
 WORKDIR /app
 COPY --from=builder /venv /venv
 COPY ./app ./app
+COPY ./monitor ./monitor
 USER appuser
 ENV PATH="/venv/bin:$PATH"
 EXPOSE 8000

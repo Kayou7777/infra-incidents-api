@@ -25,6 +25,22 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  monitor:
+    build: .
+    restart: unless-stopped
+    command: ["sh", "-c", "while true; do python -u monitor/healthcheck.py; sleep 60; done"]
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY}
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:

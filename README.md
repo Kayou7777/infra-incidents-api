@@ -32,7 +32,7 @@ monitor/
 tests/
   test_api.py       # Tests automatisés sur base SQLite en mémoire
 Dockerfile          # Image multi-stage exécutée par appuser (UID 10001)
-docker-compose.yml  # Stack API + PostgreSQL 18 avec volume persistant
+docker-compose.yml  # Stack API + PostgreSQL 18 + sonde monitor (toutes les 60 s)
 .github/workflows/ci.yml  # Lint Ruff, pytest, build Docker et scan Trivy
 ```
 
